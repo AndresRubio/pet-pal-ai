@@ -12,6 +12,8 @@ license: mit
 Welcome to the Pet Pal AI Shop Assistant, your intelligent guide to finding the perfect products for your pets at a website. 
 Powered by the cutting-edge technologies from OpenAI and Hugging Face, our assistant is designed to provide you with personalized product recommendations based on your specific queries.
 
+Show here https://aimakerspace.io/graduate/andres-rubio/
+
 ### Features
 
 * Personalized Recommendations: Get product suggestions tailored to your pet's needs, preferences, and your budget.
