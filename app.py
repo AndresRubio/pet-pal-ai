@@ -1,7 +1,6 @@
 import os
 
 import llama_index
-from llama_index.readers.web import SimpleWebPageReader
 from dotenv import load_dotenv
 import logging
 import sys
@@ -13,7 +12,7 @@ from llama_index.embeddings.openai import OpenAIEmbedding
 from llama_index.core import Settings
 from llama_index.core import set_global_handler
 
-from etl.extractor import extract_urls_from_local, extract_urls_from_sitemap
+from etl.extractor import extract_urls_from_local, extract_urls_from_sitemap, load_web_pages
 from etl.loader import create_index
 
 
@@ -38,8 +37,7 @@ wandb_callback = setup()
 if os.getenv('EXECUTE_INITIAL_LOAD') is not None and os.getenv('EXECUTE_INITIAL_LOAD') is True:
     full_web_urls = extract_urls_from_sitemap() if os.getenv('Env', 'local') == 'local' else extract_urls_from_local()
     urls = [url for url in full_web_urls]
-    loader = SimpleWebPageReader()
-    documents = loader.load_data(urls)
+    documents = load_web_pages(urls)
 else:
     documents = None
 

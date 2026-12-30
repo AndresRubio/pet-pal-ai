@@ -2,6 +2,8 @@ import requests
 import xml.etree.ElementTree as ET
 import os
 
+from llama_index.core import Document
+
 excluded_urls = ['https://www.zooplus.com/']
 
 
@@ -10,6 +12,10 @@ def extract_urls_from_sitemap(sitemap_url=os.getenv('SITEMAP_URL')):
     root = ET.fromstring(response.content)
     urls = [child[0].text for child in root.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url')]
     return urls
+
+
+def load_web_pages(urls):
+    return [Document(text=requests.get(url).text, id_=url) for url in urls]
 
 
 def extract_urls_from_local():
